@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EARTH X AI by Dev Sharma</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#07140d;--card:#0d1f15;--lime:#7cff4a;--mint:#2de39a;--org:#e8a04a;--tx:#eaf7ee;--mu:#9db8a6;--ink:#06210f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;overflow-x:hidden;background-image:radial-gradient(ellipse at 20% 0%,#0f3a1f 0,transparent 55%),radial-gradient(ellipse at 90% 40%,#2b2410 0,transparent 45%)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(7,20,13,.92);backdrop-filter:blur(8px);padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo b{font-size:1.25rem;letter-spacing:.01em}.logo b i{font-style:normal;color:var(--lime)}
+.logo small{display:block;color:var(--mu);font-size:.75rem}
+.lang{display:flex;background:#10261a;border-radius:30px;padding:4px}
+.lang button{border:0;background:none;color:var(--mu);font:700 .9rem 'Space Grotesk',sans-serif;padding:8px 14px;border-radius:30px;cursor:pointer}
+.lang button.on{background:var(--lime);color:var(--ink)}
+.hero{position:relative;padding:34px 0 20px}
+.vine{position:absolute;right:-30px;top:0;width:70%;opacity:.55;pointer-events:none;z-index:0}
+.hero>*{position:relative;z-index:1}
+.badge{display:inline-block;border:1px solid #1e4a2c;background:#0b1d13;color:var(--lime);padding:8px 16px;border-radius:30px;font-weight:500;font-size:.95rem}
+h1{font-size:clamp(2.4rem,11vw,4.4rem);line-height:1.02;margin:22px 0 16px;letter-spacing:-.03em}
+h1 .g{background:linear-gradient(90deg,var(--lime),var(--mint) 45%,var(--org));-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+.hero p{color:var(--mu);font-size:1.12rem;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0 34px}
+.btn{display:inline-block;border:2px solid var(--ink);background:var(--lime);color:var(--ink);font:700 1.05rem 'Space Grotesk',sans-serif;padding:15px 24px;border-radius:16px;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--org)}
+.btn.o{background:var(--bg);color:var(--tx);border-color:#1e4a2c;box-shadow:5px 5px 0 #1e4a2c}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--org)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.demo{background:#0a1a11;border:2px solid #1e4a2c;border-radius:26px;padding:16px;box-shadow:8px 8px 0 #7a5530;transform:rotate(-1.2deg)}
+.demo .u,.demo .b{padding:14px 16px;border-radius:16px;margin-bottom:12px}
+.demo .u{background:#1fd96b;color:var(--ink);font-weight:500}
+.demo .b{background:#1a2c21}
+.demo small{display:block;color:var(--mu);padding:6px 10px}
+.tick{background:var(--lime);color:var(--ink);transform:rotate(-1.5deg);margin:44px -20px;overflow:hidden;white-space:nowrap;font-weight:700;padding:12px 0}
+.tick div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:34px 0}
+h2{font-size:clamp(1.7rem,7vw,2.4rem);margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mu);margin:0 0 22px}
+.card{background:var(--card);border:2px solid var(--c);border-radius:22px;padding:22px;box-shadow:6px 6px 0 var(--c2);margin-bottom:20px}
+.card .e{font-size:2.2rem}.card h3{margin:8px 0 6px;font-size:1.3rem}.card p{margin:0 0 14px;color:var(--mu)}
+.pill{display:inline-block;background:var(--c);color:var(--ink);font-weight:700;font-size:.85rem;padding:5px 12px;border-radius:20px}
+.g1{--c:var(--lime);--c2:#4aa82c}.g2{--c:var(--mint);--c2:#169e68}.g3{--c:var(--org);--c2:#8a5a22}
+.plain{border:2px dashed #1e4a2c;border-radius:20px;padding:24px;color:var(--mu);background:#0a1a11}
+.plain p{margin:0 0 8px}.plain p:last-child{margin:0}
+/* chat */
+#chat{background:var(--card);border:2px solid var(--lime);border-radius:22px;box-shadow:6px 6px 0 var(--org);padding:14px;margin-top:6px}
+#tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#tabs button{border:1px solid #1e4a2c;background:#0a1a11;color:var(--tx);font:500 .95rem 'Space Grotesk',sans-serif;padding:8px 16px;border-radius:30px;cursor:pointer}
+#tabs button.on{background:var(--lime);color:var(--ink);font-weight:700;border-color:var(--lime)}
+#log{height:min(46vh,360px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
+.m{padding:12px 15px;border-radius:16px;max-width:88%;white-space:pre-wrap}
+.m.u{background:#1fd96b;color:var(--ink);align-self:flex-end;font-weight:500}
+.m.b{background:#1a2c21;align-self:flex-start}
+#cf{display:flex;gap:10px;margin-top:12px}
+#q{flex:1;min-width:0;background:#0a1a11;border:1px solid #1e4a2c;border-radius:14px;color:var(--tx);padding:14px;font:1rem 'Space Grotesk',sans-serif}
+#cf .btn{padding:12px 20px;border-radius:14px;box-shadow:3px 3px 0 var(--org)}
+/* form */
+form.rq{background:var(--card);border:2px dashed #1e4a2c;border-radius:22px;padding:22px;display:grid;gap:8px}
+form.rq h3{margin:0 0 6px;font-size:1.25rem}
+label{color:var(--mu);font-size:.95rem;margin-top:6px}
+.rq input,.rq select,.rq textarea{width:100%;background:#050e09;border:1px solid #1e4a2c;border-radius:14px;color:var(--tx);padding:14px;font:1rem 'Space Grotesk',sans-serif}
+.rq .btn{justify-self:start;margin-top:10px;box-shadow:4px 4px 0 var(--org)}
+#fmsg{font-weight:700;color:var(--lime)}
+.ig{margin-top:22px;margin-right:12px}
+footer{padding:30px 0 60px;color:var(--mu);text-align:center;font-size:.9rem}
+
+/* forest */
+.forest{position:relative;padding:22px 0 0;min-height:250px;overflow:hidden}
+.forest .ttl{position:relative;z-index:2;text-align:center}
+.forest h1{font-size:clamp(1.9rem,8.5vw,3.2rem);margin:14px 0 0}
+.forest h1 .g{display:block}
+.tree{position:absolute;bottom:-6px;width:auto;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px rgba(124,255,74,.45));opacity:.8;z-index:1}
+@keyframes sway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+.ff{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe98a;box-shadow:0 0 10px 3px #ffe98a;z-index:1;animation:fl 6s ease-in-out infinite alternate}
+@keyframes fl{0%{transform:translate(0,0);opacity:.2}50%{opacity:1}100%{transform:translate(28px,-34px);opacity:.3}}
+.leaf{position:absolute;top:-20px;font-size:1.1rem;z-index:1;animation:fall 9s linear infinite}
+@keyframes fall{to{transform:translate(60px,280px) rotate(300deg);opacity:0}}
+#chat{margin-top:-4px;position:relative;z-index:3}
+#chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;font-size:1.1rem}
+#crchip{border:2px solid var(--lime);background:#0a1a11;color:var(--lime);font:700 1rem 'Space Grotesk',sans-serif;padding:6px 14px;border-radius:30px;cursor:pointer}
+#log{height:min(52vh,460px)}
+.m{font-size:1.2rem;line-height:1.5}
+#q{font-size:1.2rem;padding:16px}
+#cf .btn{font-size:1.1rem}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 8px}
+.opt{background:var(--card);border:2px solid var(--c);border-radius:18px;box-shadow:4px 4px 0 var(--c2);color:var(--tx);font:700 1rem 'Space Grotesk',sans-serif;padding:14px;display:flex;gap:10px;align-items:center;text-align:left;cursor:pointer}
+.opt span{font-size:1.6rem}
+.hero2{padding:18px 0 0}.hero2 p{color:var(--mu);font-size:1.1rem}
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);display:none;align-items:flex-end}
+#sheet.open{display:flex}
+#sp{width:100%;max-width:760px;margin:0 auto;background:var(--card);border:2px solid var(--lime);border-bottom:0;border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));max-height:82vh;overflow:auto}
+#sp h2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#sp h2 button{border:0;background:#10261a;color:var(--tx);font-size:1.4rem;width:42px;height:42px;border-radius:50%;cursor:pointer}
+#sp p,#sp li{color:var(--mu);font-size:1.05rem}
+#sp ul{padding-left:20px}
+#sp .big{font-size:3.4rem;font-weight:700;color:var(--lime);line-height:1}
+#sp .btn{margin-top:8px}
+.promo{background:linear-gradient(135deg,#145a2c,#3a2d0e);border:2px solid var(--lime);border-radius:16px;padding:12px 14px;margin-bottom:12px;font-weight:700;font-size:1.1rem;cursor:pointer;min-height:56px;display:flex;align-items:center;box-shadow:0 0 18px rgba(124,255,74,.25)}
+#pt{transition:opacity .3s}
+.m.promo-b{border:2px solid var(--lime);background:linear-gradient(135deg,#143d24,#2a2410);font-weight:500}
+.qa{display:flex;flex-wrap:wrap;gap:10px;align-self:flex-start;max-width:100%}
+.chipb{border:2px solid var(--lime);background:#0a1a11;color:var(--lime);font:700 1rem 'Space Grotesk',sans-serif;padding:10px 14px;border-radius:30px;cursor:pointer}
+.chipb:active{background:var(--lime);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.tick div,.tree,.ff,.leaf{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="logo"><b>EARTH<i>X</i>AI</b><small data-t="by Dev Sharma|देव शर्मा द्वारा"></small></div>
+<div class="lang" role="group" aria-label="Language"><button id="en" class="on">EN</button><button id="hi">हिं</button></div>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="pine"><rect x="27" y="80" width="6" height="20" fill="#6b4423"/><polygon points="30,4 50,40 10,40" fill="#2f8f3a"/><polygon points="30,24 55,62 5,62" fill="#37a544"/><polygon points="30,44 58,86 2,86" fill="#3fb84e"/></g>
+<g id="round"><rect x="27" y="62" width="6" height="38" fill="#6b4423"/><circle cx="30" cy="34" r="26" fill="#3aa84a"/><circle cx="16" cy="52" r="16" fill="#2f8f3a"/><circle cx="44" cy="52" r="16" fill="#37a544"/></g>
+</defs></svg>
+<main class="wrap">
+<div class="forest">
+<svg class="tree" viewBox="0 0 60 100" style="left:3%;height:150px;animation-delay:-0.0s;animation-duration:4.00s"><use href="#pine"/></svg><svg class="tree" viewBox="0 0 60 100" style="left:15%;height:110px;animation-delay:-0.7s;animation-duration:4.45s"><use href="#round"/></svg><svg class="tree" viewBox="0 0 60 100" style="left:29%;height:125px;animation-delay:-1.4s;animation-duration:4.90s"><use href="#pine"/></svg><svg class="tree" viewBox="0 0 60 100" style="left:49%;height:95px;animation-delay:-2.1s;animation-duration:5.35s"><use href="#round"/></svg><svg class="tree" viewBox="0 0 60 100" style="left:62%;height:140px;animation-delay:-2.8s;animation-duration:5.80s"><use href="#pine"/></svg><svg class="tree" viewBox="0 0 60 100" style="left:78%;height:105px;animation-delay:-3.5s;animation-duration:6.25s"><use href="#round"/></svg><svg class="tree" viewBox="0 0 60 100" style="left:89%;height:130px;animation-delay:-4.2s;animation-duration:6.70s"><use href="#pine"/></svg><span class="ff" style="left:8%;top:120px;animation-delay:-0s"></span><span class="ff" style="left:22%;top:150px;animation-delay:-2s"></span><span class="ff" style="left:38%;top:110px;animation-delay:-4s"></span><span class="ff" style="left:55%;top:160px;animation-delay:-1s"></span><span class="ff" style="left:68%;top:125px;animation-delay:-3s"></span><span class="ff" style="left:81%;top:150px;animation-delay:-5s"></span><span class="ff" style="left:93%;top:115px;animation-delay:-2s"></span><span class="leaf" style="left:12%;animation-delay:-0s;animation-duration:9s" aria-hidden="true">🍃</span><span class="leaf" style="left:40%;animation-delay:-4s;animation-duration:11s" aria-hidden="true">🍃</span><span class="leaf" style="left:70%;animation-delay:-2s;animation-duration:10s" aria-hidden="true">🍃</span><span class="leaf" style="left:88%;animation-delay:-6s;animation-duration:12s" aria-hidden="true">🍃</span>
+<div class="ttl">
+<span class="badge" data-t="🌱 Grow your digital future|🌱 अपना डिजिटल भविष्य उगाओ"></span>
+<h1><span data-t="Your Digital Future|आपका डिजिटल भविष्य"></span><span class="g" data-t="Starts Here|यहीं से शुरू"></span></h1>
+</div>
+</div>
+
+<div id="chat">
+<div id="chead"><span>💬 EARTH X AI</span><button id="crchip" type="button" data-k="credits" aria-label="Credits"></button></div>
+<div class="promo" id="promo" role="button" tabindex="0"><span id="pt"></span></div>
+<div id="tabs" role="tablist"></div>
+<div id="log" aria-live="polite"></div>
+<form id="cf"><input id="q" aria-label="Message" autocomplete="off" data-p="Ask anything / कुछ भी पूछो|Ask anything / कुछ भी पूछो"><button class="btn" type="submit" data-t="Send|भेजें"></button></form>
+</div>
+
+<div id="opts">
+<button class="opt g1" type="button" data-k="premium"><span>⭐</span><b data-t="Premium|प्रीमियम"></b></button>
+<button class="opt g3" type="button" data-k="credits"><span>🪙</span><b data-t="Credits|क्रेडिट"></b></button>
+<button class="opt g2" type="button" data-k="about"><span>🌍</span><b data-t="About EARTH X AI|EARTH X AI के बारे में"></b></button>
+<button class="opt g1" type="button" data-k="host"><span>👤</span><b data-t="About host|होस्ट के बारे में"></b></button>
+</div>
+
+<div class="hero2">
+<p data-t="One enterprise, one AI agent for everyone: students, creators and business owners. Build a site, use AI tools and join the community.|एक एंटरप्राइज़, सबके लिए एक AI एजेंट: स्टूडेंट, क्रिएटर और बिज़नेस ओनर। साइट बनाओ, AI टूल्स चलाओ और कम्युनिटी से जुड़ो।"></p>
+<div class="cta"><a class="btn" href="#talk" data-t="Get my website|मेरी वेबसाइट चाहिए"></a><a class="btn o" href="#agents" data-t="Peek at AI tools|AI टूल्स देखो"></a></div>
+</div>
+</main>
+
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<main class="wrap">
+<section id="agents">
+<h2 data-t="An AI agent for everyone|सबके लिए एक AI एजेंट"></h2>
+<p class="sub" data-t="Pick an agent tab in the chat at the top.|ऊपर चैट में एजेंट टैब चुनो।"></p>
+<div id="agentCards"></div>
+</section>
+
+<section id="build">
+<h2 data-t="What we build|हम क्या बनाते हैं"></h2>
+<p class="sub" data-t="Request any of these today.|इनमें से कुछ भी आज ही मँगवाओ।"></p>
+<div id="buildCards"></div>
+</section>
+
+<section id="tools">
+<h2 data-t="AI tools|AI टूल्स"></h2>
+<p class="sub" data-t="Tools we are growing next.|जो टूल्स हम आगे उगा रहे हैं।"></p>
+<div id="toolCards"></div>
+</section>
+
+<section>
+<h2 data-t="Our work|हमारा काम"></h2>
+<div class="plain"><p data-t="Finished projects will show up here. Add your first one to get started.|पूरे हुए प्रोजेक्ट यहाँ दिखेंगे। अपना पहला प्रोजेक्ट जोड़कर शुरुआत करो।"></p></div>
+</section>
+
+<section>
+<h2 data-t="The plan|प्लान"></h2>
+<div class="plain"><p data-t="Stage 1: Home, Services, Portfolio and Contact (you're here).|स्टेज 1: होम, सर्विसेज़, पोर्टफोलियो और कॉन्टैक्ट (आप यहाँ हैं)।"></p><p data-t="Stage 2: AI tools, accounts, payments and community.|स्टेज 2: AI टूल्स, अकाउंट, पेमेंट और कम्युनिटी।"></p></div>
+</section>
+
+<section>
+<h2 data-t="Join the crew|क्रू से जुड़ो"></h2>
+<div class="plain"><p data-t="Profiles, discussions and announcements for our members. Opens in Stage 2.|हमारे मेंबर्स के लिए प्रोफ़ाइल, चर्चा और घोषणाएँ। स्टेज 2 में खुलेगा।"></p></div>
+</section>
+
+<section id="talk">
+<h2 data-t="Let's talk|बात करते हैं"></h2>
+<p class="sub" data-t="DM us on Instagram about your website or idea.|अपनी वेबसाइट या आइडिया के बारे में Instagram पर DM करो।"></p>
+<form class="rq" id="f" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+<h3 data-t="Request a website|वेबसाइट माँगो"></h3>
+<label for="n" data-t="Your name|आपका नाम"></label><input id="n" name="name" required>
+<label for="c" data-t="Instagram or phone|Instagram या फ़ोन"></label><input id="c" name="contact" required>
+<label for="t" data-t="Website type|वेबसाइट का प्रकार"></label>
+<select id="t" name="type"><option>Business website</option><option>Portfolio</option><option>Online store</option><option>Gaming / creator site</option><option>Other</option></select>
+<label for="i" data-t="Tell us about your idea|अपने आइडिया के बारे में बताओ"></label><textarea id="i" name="idea" rows="4" required></textarea>
+<button class="btn" type="submit" data-t="Send request|रिक्वेस्ट भेजो"></button>
+<div id="fmsg" role="status"></div>
+</form>
+<a class="btn ig" href="https://www.instagram.com/earth_x_ai_official/" target="_blank" rel="noopener" data-t="Message us on Instagram|Instagram पर मैसेज करो"></a>
+<a class="btn o ig" id="mailbtn" href="#" data-t="✉️ Email us|✉️ हमें ईमेल करो"></a>
+<p class="sub" id="hdl" style="margin-top:14px"></p>
+</section>
+</main>
+<footer class="wrap"><span data-t="© 2026 EARTH X AI by Dev Sharma · Privacy policy and terms coming before launch.|© 2026 EARTH X AI, देव शर्मा द्वारा · प्राइवेसी पॉलिसी और शर्तें लॉन्च से पहले आएँगी।"></span></footer>
+
+<div id="sheet" role="dialog" aria-modal="true"><div id="sp"></div></div>
+
+<script>
+let L=0;const t=s=>s.split('|')[L];
+const SOON="Coming soon|जल्द आ रहा है";
+const AG=[["🎓","Student agent|स्टूडेंट एजेंट","Homework help, study plans and quick explanations.|होमवर्क मदद, स्टडी प्लान और आसान समझाइश।","g1"],["🎬","Creator agent|क्रिएटर एजेंट","Ideas, captions, scripts and images for your content.|आपके कंटेंट के लिए आइडिया, कैप्शन, स्क्रिप्ट और इमेज।","g2"],["🏪","Business agent|बिज़नेस एजेंट","Customer replies, marketing and website planning.|कस्टमर रिप्लाई, मार्केटिंग और वेबसाइट प्लानिंग।","g3"],["🌿","Everyday agent|रोज़ाना एजेंट","Ask anything, in English or Hindi.|कुछ भी पूछो, English या हिंदी में।","g3"]];
+const BD=[["🌐","Websites|वेबसाइट्स","Tell us your idea and we turn it into a live site.|अपना आइडिया बताओ, हम उसे लाइव साइट बना देंगे।","g1"],["🚀","Business sites|बिज़नेस साइट्स","Custom pages, forms and content for your brand.|आपके ब्रांड के लिए कस्टम पेज, फ़ॉर्म और कंटेंट।","g3"],["📣","Marketing|मार्केटिंग","Posts, campaigns and ideas to get you noticed.|पोस्ट, कैंपेन और आइडिया जो आपको पहचान दिलाएँ।","g2"]];
+const TL=[["⚡","AI Website Generator|AI वेबसाइट जनरेटर","Plan and generate a site with AI.|AI से साइट प्लान करो और बनवाओ।","g1"],["✍️","AI Content Writer|AI कंटेंट राइटर","Captions, descriptions and articles.|कैप्शन, डिस्क्रिप्शन और आर्टिकल।","g3"],["🎨","AI Image Assistant|AI इमेज असिस्टेंट","Turn words into images.|शब्दों को इमेज में बदलो।","g3"],["📈","AI Marketing Assistant|AI मार्केटिंग असिस्टेंट","Content and campaign ideas on tap.|कंटेंट और कैंपेन आइडिया एक टैप में।","g1"]];
+const TABS=[["Everyday|रोज़ाना","Tum ek friendly general assistant ho."],["Student|स्टूडेंट","Tum ek student helper ho: homework, study plan aur concepts simple tarike se samjhao."],["Creator|क्रिएटर","Tum ek creator helper ho: content ideas, captions aur scripts do."],["Business|बिज़नेस","Tum ek business helper ho: customer replies, marketing aur website planning me madad karo."]];
+const PITCH={biz:"🌐 A business website is your 24/7 salesperson. Dev Sharma builds fast, good-looking sites with contact forms, product pages and your branding. Send your idea and get a plan.|🌐 बिज़नेस वेबसाइट आपका 24/7 सेल्समैन है। देव शर्मा तेज़, सुंदर साइट बनाते हैं: कॉन्टैक्ट फ़ॉर्म, प्रोडक्ट पेज और आपकी ब्रांडिंग के साथ। अपना आइडिया भेजो और प्लान पाओ।",
+ad:"📣 Get noticed. We create posts, ad ideas and campaigns that bring customers to your website and Instagram.|📣 पहचान बनाओ। हम पोस्ट, ऐड आइडिया और कैंपेन बनाते हैं जो कस्टमर को आपकी वेबसाइट और Instagram तक लाएँ।",
+comm:"💬 Let's talk! Share your business idea on Instagram @EARTH_X_AI_OFFICIAL or fill the request form below. Dev will get back to you.|💬 बात करते हैं! अपना बिज़नेस आइडिया Instagram @EARTH_X_AI_OFFICIAL पर भेजो या नीचे रिक्वेस्ट फ़ॉर्म भरो। देव आपसे संपर्क करेंगे।",
+more:"✨ Explore more: websites, business sites, marketing, content, images and AI tools, all at EARTH X AI. Scroll down to see everything.|✨ और देखो: वेबसाइट, बिज़नेस साइट, मार्केटिंग, कंटेंट, इमेज और AI टूल्स, सब EARTH X AI पर। सब देखने के लिए नीचे स्क्रॉल करो।"};
+const FAQ=[[/e-?mail|gmail|mail id|ईमेल/i,'✉️ Email Dev at the address shown in the Talk to Dev panel, or DM on Instagram @EARTH_X_AI_OFFICIAL.|✉️ देव को "Talk to Dev" पैनल में दिए ईमेल पर लिखो, या Instagram @EARTH_X_AI_OFFICIAL पर DM करो।'],[/website|वेबसाइट/i,PITCH.biz],[/advertis|विज्ञापन|promote/i,PITCH.ad],[/price|rate|cost|kitna|charge|paisa|कीमत|कितना/i,"Website ka price project ke hisaab se hota hai. Neeche 'Let's talk' form bharein, Dev Sharma jaldi quote bhejenge.|वेबसाइट का प्राइस प्रोजेक्ट के हिसाब से होता है। नीचे फ़ॉर्म भरो, देव शर्मा जल्दी कोट भेजेंगे।"],[/kisne banaya|who (made|created|built)|creator of you|किसने बनाया/i,"I am EARTH X AI, made by Dev Sharma.|मैं EARTH X AI हूँ, मुझे देव शर्मा ने बनाया है।"]];
+let tab=0,hist=[];
+const log=document.getElementById('log'),q=document.getElementById('q');
+function card(a){return `<div class="card ${a[3]}"><div class="e">${a[0]}</div><h3>${t(a[1])}</h3><p>${t(a[2])}</p><span class="pill">${t(SOON)}</span></div>`}
+function add(s,c){const d=document.createElement('div');d.className='m '+c;d.textContent=s;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+const GREET="Hi! I am EARTH X AI. Ask me anything in English or Hindi.|नमस्ते! मैं EARTH X AI हूँ। English या हिंदी में कुछ भी पूछो।";
+function render(){
+ document.documentElement.lang=L?'hi':'en';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+ document.getElementById('agentCards').innerHTML=AG.map(card).join('');
+ document.getElementById('buildCards').innerHTML=BD.map(a=>card(a).replace(/<span class="pill">.*?<\/span>/,'')).join('');
+ document.getElementById('toolCards').innerHTML=TL.map(card).join('');
+ document.getElementById('tabs').innerHTML=TABS.map((x,i)=>`<button role="tab" class="${i==tab?'on':''}" data-i="${i}">${t(x[0])}</button>`).join('');
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=+b.dataset.i;hist=[];started=false;render()});
+ const w="WEBSITES|वेबसाइट्स  🌿  CONTENT|कंटेंट  🌿  IMAGES|इमेज  🌿  MARKETING|मार्केटिंग  🌿  COMMUNITY|कम्युनिटी  🌿  AI CHAT|AI चैट  🌿  ".split('  ');
+ const s=w.map(x=>x.includes('|')?t(x):x).join(' ')+' ';
+ document.getElementById('tk').textContent=s.repeat(4);
+ if(!started)intro();pr();if(typeof cur!=='undefined'&&cur)openSheet(cur);if(typeof chip==='function')chip();
+}
+document.getElementById('en').onclick=()=>{L=0;en.classList.add('on');hi.classList.remove('on');render()};
+document.getElementById('hi').onclick=()=>{L=1;hi.classList.add('on');en.classList.remove('on');render()};
+
+const DAILY=20;let credits=DAILY;
+try{const d=JSON.parse(localStorage.getItem('exai_cr')||'{}');if(d.day===new Date().toDateString())credits=d.left}catch(e){}
+function setCr(n){credits=n;try{localStorage.setItem('exai_cr',JSON.stringify({day:new Date().toDateString(),left:n}))}catch(e){}chip()}
+function chip(){document.getElementById('crchip').textContent='🪙 '+credits}
+const EMAIL='rahomehuji@gmail.com';
+const MAILTO=()=>'mailto:'+EMAIL+'?subject='+encodeURIComponent('Website request - EARTH X AI')+'&body='+encodeURIComponent('Hi Dev, I want a website.\nName:\nBusiness:\nIdea:');
+const IG='<a class="btn" href="https://www.instagram.com/earth_x_ai_official/" target="_blank" rel="noopener">';
+const SH={
+ premium:()=>[t("⭐ Premium|⭐ प्रीमियम"),`<div class="card g1" style="margin:0 0 14px"><h3>${t("Free|फ्री")}</h3><p>${t("20 credits a day, all 4 chat modes, standard speed.|रोज़ 20 क्रेडिट, सभी 4 चैट मोड, सामान्य स्पीड।")}</p></div><div class="card g3" style="margin:0 0 14px"><h3>${t("Premium|प्रीमियम")}</h3><p>${t("More credits, faster replies, priority website requests and early access to AI tools.|ज़्यादा क्रेडिट, तेज़ जवाब, वेबसाइट रिक्वेस्ट में प्राथमिकता और AI टूल्स का अर्ली एक्सेस।")}</p><span class="pill">${t(SOON)}</span></div><p>${t("Prices will be announced before launch. Message us to join the waitlist.|प्राइस लॉन्च से पहले बताए जाएँगे। वेटलिस्ट के लिए हमें मैसेज करो।")}</p>${IG}${t("Join the waitlist|वेटलिस्ट में जुड़ो")}</a>`],
+ credits:()=>[t("🪙 Credits|🪙 क्रेडिट"),`<div class="big">${credits}</div><p>${t("credits left today|आज के बचे क्रेडिट")}</p><ul><li>${t("1 AI reply uses 1 credit.|1 AI जवाब = 1 क्रेडिट।")}</li><li>${t("Fixed answers like price and creator are free.|प्राइस और क्रिएटर जैसे फ़िक्स जवाब फ्री हैं।")}</li><li>${t("20 free credits come back every day.|रोज़ 20 फ्री क्रेडिट वापस मिलते हैं।")}</li><li>${t("Buying more credits opens in Stage 2.|ज़्यादा क्रेडिट खरीदना स्टेज 2 में खुलेगा।")}</li></ul>`],
+ about:()=>[t("🌍 About EARTH X AI|🌍 EARTH X AI के बारे में"),`<p>${t("EARTH X AI is one AI agent for everyone: students, creators and business owners. Chat in English or Hindi, get your website built, and soon use AI tools and join a community.|EARTH X AI सबके लिए एक AI एजेंट है: स्टूडेंट, क्रिएटर और बिज़नेस ओनर। English या हिंदी में चैट करो, अपनी वेबसाइट बनवाओ, और जल्द ही AI टूल्स चलाओ और कम्युनिटी से जुड़ो।")}</p><p>${t("Stage 1 is live: chat, services and contact. Stage 2 adds AI tools, accounts, payments and community.|स्टेज 1 लाइव है: चैट, सर्विसेज़ और कॉन्टैक्ट। स्टेज 2 में AI टूल्स, अकाउंट, पेमेंट और कम्युनिटी आएँगे।")}</p>`],
+ host:()=>[t("👤 About host|👤 होस्ट के बारे में"),`<p><b style="color:var(--tx);font-size:1.3rem">Dev Sharma</b></p><p>${t("Dev Sharma is the creator and host of EARTH X AI. He designs websites and builds AI tools for students, creators and business owners.|देव शर्मा EARTH X AI के क्रिएटर और होस्ट हैं। वे स्टूडेंट, क्रिएटर और बिज़नेस ओनर्स के लिए वेबसाइट डिज़ाइन करते हैं और AI टूल्स बनाते हैं।")}</p><p>${t("Want a website? Send a request below or DM on Instagram.|वेबसाइट चाहिए? नीचे रिक्वेस्ट भेजो या Instagram पर DM करो।")}</p><div class="cta" style="margin:8px 0 0">${IG}${t("Message on Instagram|Instagram पर मैसेज करो")}</a><a class="btn o" href="${MAILTO()}">${t("✉️ Email Dev|✉️ ईमेल करो")}</a></div><p>${EMAIL}</p>`]
+};
+let cur=null;
+function openSheet(k){cur=k;const [h,b]=SH[k]();const sp=document.getElementById('sp');sp.innerHTML=`<h2><span>${h}</span><button type="button" id="sx" aria-label="Close">×</button></h2>${b}`;document.getElementById('sheet').classList.add('open');document.getElementById('sx').onclick=closeSheet;document.getElementById('sx').focus()}
+function closeSheet(){cur=null;document.getElementById('sheet').classList.remove('open')}
+document.getElementById('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>openSheet(b.dataset.k));
+let started=false,aiN=0,pi=0;
+const PR=["🚀 Want a business website? Get yours built by Dev Sharma|🚀 बिज़नेस वेबसाइट चाहिए? देव शर्मा से बनवाओ","📣 Advertise your business and reach more customers|📣 अपने बिज़नेस का ऐड कराओ और ज़्यादा कस्टमर पाओ","💬 Let's communicate: send your idea today|💬 बात करते हैं: आज ही अपना आइडिया भेजो","✨ Explore more: websites, content, marketing and AI tools|✨ और देखो: वेबसाइट, कंटेंट, मार्केटिंग और AI टूल्स"];
+const INTRO="🔥 Grow your business online! Dev Sharma builds business websites, ads and more. Tap an option or ask me anything.|🔥 अपना बिज़नेस ऑनलाइन बढ़ाओ! देव शर्मा बिज़नेस वेबसाइट, ऐड और बहुत कुछ बनाते हैं। कोई ऑप्शन टैप करो या कुछ भी पूछो।";
+function pr(){document.getElementById('pt').textContent=t(PR[pi])}
+setInterval(()=>{const e=document.getElementById('pt');e.style.opacity=0;setTimeout(()=>{pi=(pi+1)%PR.length;pr();e.style.opacity=1},300)},4000);
+const goTalk=()=>document.getElementById('talk').scrollIntoView({behavior:'smooth'});
+document.getElementById('promo').onclick=goTalk;
+document.getElementById('promo').onkeydown=e=>{if(e.key==='Enter')goTalk()};
+function qa(items){const d=document.createElement('div');d.className='qa';d.innerHTML=items.map(x=>`<button type="button" class="chipb" data-a="${x[0]}">${t(x[1])}</button>`).join('');d.querySelectorAll('button').forEach(b=>b.onclick=()=>act(b.dataset.a,b.textContent));log.appendChild(d);log.scrollTop=log.scrollHeight}
+function cta(){qa([["talk","🌐 Get my business website|🌐 मेरी बिज़नेस वेबसाइट चाहिए"],["host","💬 Talk to Dev|💬 देव से बात करो"]])}
+function intro(){log.innerHTML='';add(t(GREET),'b');add(t(INTRO),'b promo-b');qa([["biz","🌐 Business website|🌐 बिज़नेस वेबसाइट"],["ad","📣 Advertisement|📣 विज्ञापन"],["comm","💬 Communicate|💬 बात करो"],["more","✨ Explore more|✨ और देखो"]])}
+function act(a,label){
+ if(a==='talk'){goTalk();return}
+ if(a==='host'){openSheet('host');return}
+ started=true;add(label,'u');add(t(PITCH[a]),'b');cta();
+ if(a==='more')document.getElementById('build').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('mailbtn').href=MAILTO();document.getElementById('hdl').textContent='@EARTH_X_AI_OFFICIAL · '+EMAIL;
+chip();
+render();
+document.getElementById('cf').onsubmit=async e=>{
+ e.preventDefault();const s=q.value.trim();if(!s)return;q.value='';started=true;add(s,'u');
+ const f=FAQ.find(x=>x[0].test(s));if(f){add(t(f[1]),'b');cta();return}
+ if(credits<=0){add(t("Today's free credits are finished. They refill tomorrow. Premium is coming soon.|आज के फ्री क्रेडिट खत्म हो गए। कल फिर मिलेंगे। प्रीमियम जल्द आ रहा है।"),'b');return}
+ hist.push({role:'user',content:s});hist=hist.slice(-8);
+ setCr(credits-1);const bub=add('...','b');
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);
+ try{
+  const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist,agent:TABS[tab][1],lang:L?'hi':'en'}),signal:ctl.signal});
+  clearTimeout(to);if(!r.ok)throw 0;
+  const rd=r.body.getReader(),dc=new TextDecoder();let out='';bub.textContent='';
+  while(true){const {done,value}=await rd.read();if(done)break;out+=dc.decode(value,{stream:true});bub.textContent=out;log.scrollTop=log.scrollHeight}
+  hist.push({role:'assistant',content:out});if(++aiN%2==0)cta();
+ }catch(_){bub.textContent=t("Reply is not coming right now. Please DM us on Instagram or email.|अभी जवाब नहीं आ रहा। कृपया Instagram पर DM या ईमेल करो।")+" "+EMAIL}
+};
+document.getElementById('f').onsubmit=async e=>{
+ e.preventDefault();const m=document.getElementById('fmsg');
+ try{const r=await fetch(e.target.action,{method:'POST',body:new FormData(e.target),headers:{Accept:'application/json'}});
+ if(r.ok){m.textContent=t("Request received. We will reply soon.|रिक्वेस्ट मिल गई। हम जल्दी जवाब देंगे।");e.target.reset()}else throw 0}
+ catch(_){m.textContent=t("Could not send. Please DM us on Instagram or email.|भेज नहीं पाए। कृपया Instagram पर DM या ईमेल करो।")+" "+EMAIL}
+};
+</script>
+</body>
+</html>
